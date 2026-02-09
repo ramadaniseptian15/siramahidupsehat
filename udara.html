@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bahaya Polusi Asap di Dalam Lingkungan Rumah | Pantau Alam Lestari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --dark: #2C3E50;
+            --light: #F7F9F9;
+            --accent: #FFE66D;
+            --gray: #95A5A6;
+            --text-gray: #555;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+            font-size: 18px;
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 4rem;
+            background: var(--dark);
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .nav-brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--light);
+            text-decoration: none;
+        }
+        
+        .nav-brand span { color: var(--primary); }
+        
+        .nav-back {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: gap 0.3s ease;
+        }
+        
+        .nav-back:hover { gap: 1rem; }
+        
+        .article-header {
+            margin-top: 80px;
+            background: var(--dark);
+            color: var(--light);
+            padding: 5rem 4rem 3rem;
+            border-bottom: 4px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .article-header::before {
+            content: 'UDARA';
+            position: absolute;
+            top: 50%;
+            right: 5%;
+            transform: translateY(-50%);
+            font-size: 20vw;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .category-tag {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--dark);
+            padding: 0.5rem 1.2rem;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+        }
+        
+        .article-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: -0.03em;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+        
+        .article-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 3px solid rgba(255,255,255,0.2);
+        }
+        
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+        
+        .meta-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            color: var(--gray);
+        }
+        
+        .meta-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--light);
+        }
+        
+        /* FEATURED IMAGE - DIPERKECIL */
+        .featured-image {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 4rem;
+            background: var(--light);
+        }
+        
+        .image-wrapper {
+            position: relative;
+            border: 4px solid var(--dark);
+            box-shadow: 20px 20px 0px var(--primary);
+            overflow: hidden;
+            background: var(--dark);
+        }
+        
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            max-height: 500px; /* BATAS TINGGI */
+            object-fit: contain; /* TIDAK MEMOTONG */
+            object-position: center;
+            display: block;
+            margin: 0 auto;
+            transition: transform 0.3s ease;
+        }
+        
+        .image-wrapper:hover img { 
+            transform: scale(1.02);
+        }
+        
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(44,62,80,0.95);
+            color: var(--light);
+            padding: 1.5rem;
+            font-size: 0.9rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .image-wrapper:hover .image-caption { transform: translateY(0); }
+        
+        .article-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        
+        .section {
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--dark);
+            color: var(--light);
+            padding: 0.6rem 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+        }
+        
+        .section-label::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+        
+        .section-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+        
+        h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            color: var(--dark);
+        }
+        
+        h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem;
+            color: var(--dark);
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+            color: var(--text-gray);
+        }
+        
+        p.lead {
+            font-size: 1.25rem;
+            color: var(--dark);
+            font-weight: 500;
+            text-align: left;
+            border-left: 4px solid var(--primary);
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        ul, ol {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+        
+        li {
+            margin-bottom: 0.8rem;
+            color: var(--text-gray);
+        }
+        
+        li::marker {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .highlight-box {
+            background: var(--secondary);
+            border: 4px solid var(--dark);
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 8px 8px 0px var(--dark);
+        }
+        
+        .highlight-box h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .highlight-box p {
+            color: var(--dark);
+            margin: 0;
+            text-align: left;
+            font-weight: 500;
+        }
+        
+        .highlight-box ul {
+            margin: 1rem 0 0;
+            padding-left: 1.5rem;
+        }
+        
+        .highlight-box li {
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        .highlight-box li::marker {
+            color: var(--primary);
+        }
+        
+        .solution-section {
+            background: var(--dark);
+            color: var(--light);
+            padding: 3rem 2rem;
+            margin: 3rem -2rem -4rem;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .solution-section .section-label {
+            background: var(--primary);
+            color: var(--dark);
+        }
+        
+        .solution-section h2 {
+            color: var(--light);
+        }
+        
+        .solution-section p {
+            color: var(--gray);
+        }
+        
+        .solution-section li {
+            color: var(--gray);
+        }
+        
+        .article-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 3rem 4rem;
+            background: var(--light);
+            border-top: 4px solid var(--dark);
+            margin-top: 4rem;
+        }
+        
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--dark);
+            color: var(--light);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            border: 3px solid var(--dark);
+        }
+        
+        .nav-btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translate(-3px, -3px);
+            box-shadow: 6px 6px 0px var(--dark);
+        }
+        
+        .nav-btn.next::after { content: '→'; }
+        .nav-btn.prev::before { content: '←'; }
+        
+        footer {
+            background: var(--dark);
+            color: var(--light);
+            padding: 4rem;
+            text-align: center;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .footer-brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .footer-text {
+            color: var(--gray);
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            nav { padding: 1rem 2rem; }
+            .article-header { padding: 4rem 2rem 2rem; }
+            .article-meta { grid-template-columns: 1fr; gap: 1rem; }
+            .featured-image { padding: 2rem; }
+            .image-wrapper { box-shadow: 10px 10px 0px var(--primary); }
+            .image-wrapper img { max-height: 350px; }
+            .article-content { padding: 3rem 1.5rem; }
+            .solution-section {
+                margin: 3rem -1.5rem -3rem;
+                padding: 2rem 1.5rem;
+            }
+            .article-nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-brand"><span>GREEN</span> <span style="color:var(--secondary);">REALITY</span> </a>
+        <a href="index.html" class="nav-back">← Kembali</a>
+    </nav>
+
+    <header class="article-header">
+        <div class="container">
+            <span class="category-tag">Investigasi Udara</span>
+            <h1 class="article-title">Asap Rokok di Rumah: Bahaya Tersembunyi bagi Kesehatan</h1>
+            
+            <div class="article-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Penulis</span>
+                    <span class="meta-value">Ramadani Septian</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Lokasi</span>
+                    <span class="meta-value">Rumah Teman (Indoor)</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Tanggal</span>
+                    <span class="meta-value">07 Februari 2026</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Kategori</span>
+                    <span class="meta-value">Udara</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="featured-image">
+        <div class="image-wrapper">
+            <img src="udara.jpg" alt="Aktivitas merokok dalam ruangan">
+            <div class="image-caption">Dokumentasi: Paparan asap rokok dalam ruangan tertutup menciptakan lingkungan berbahaya bagi perokok aktif maupun pasif. Foto: Ramadani Septian (07/02/2026)</div>
+        </div>
+    </section>
+
+    <article class="article-content">
+        <!-- PENDAHULUAN -->
+        <section class="section">
+            <div class="section-label"><span class="section-number">01</span> Pendahuluan</div>
+            <p class="lead">
+                "Masalah kualitas udara di dalam ruangan atau Indoor Air Quality ternyata sering banget terlupakan kalau kita lagi bahas soal pencemaran. Padahal, menurut data dari Environmental Protection Agency (EPA), konsentrasi polutan atau zat berbahaya di dalam ruangan itu bisa 2 sampai 5 kali lebih tinggi dibandingkan di luar ruangan. Hal ini menunjukkan kalau udara di dalam rumah atau gedung yang terlihat bersih, sebenarnya bisa jadi lebih berisiko bagi kesehatan kita kalau tidak ada sirkulasi udara yang baik."
+            </p>
+            <p>
+               Kejadian ini berawal saat saya sedang main atau nongkrong di rumah salah satu teman. Saat kami sedang asyik mengobrol, teman saya mulai menyalakan rokok dan merokok di dalam ruangan. Tidak butuh waktu lama, saya melihat asap rokoknya langsung memenuhi ruangan tamu yang saat itu kondisinya memang agak tertutup. Bau asapnya terasa sangat pekat dan jujur saja membuat saya merasa tidak nyaman. Karena saya sendiri bukan seorang perokok, saya merasa sangat terganggu dengan aroma asap tersebut.
+            </p>
+            <p>
+                Kejadian ini menurut saya sangat menarik untuk dicermati lebih lanjut. Banyak orang mengira kalau polusi udara itu hanya terjadi di jalan raya karena asap kendaraan atau pabrik, padahal polusi udara di dalam rumah seperti asap rokok ini justru lebih berbahaya karena ruangannya terbatas. Asap rokok membawa banyak dampak negatif bagi kesehatan, bukan hanya bagi si perokok saja, tapi juga bagi orang-orang di sekitarnya yang tidak merokok.
+            </p>
+        </section>
+
+        <!-- PEMBAHASAN -->
+        <section class="section">
+            <div class="section-label"><span class="section-number">02</span> Pembahasan</div>
+            <h2></h2>
+            <p>
+               Setelah melihat kejadian itu, saya jadi penasaran dan mencoba mencari informasi lebih dalam. Ternyata asap rokok itu sangat berbahaya karena mengandung lebih dari ribuan zat kimia, di antaranya yang paling terkenal adalah nikotin. Setelah saya mencari informasi tambahan di internet, ternyata di dalam rokok juga terkandung karbon monoksida dan tar. Karbon monoksida ini adalah gas beracun yang kalau terhirup bisa mengurangi kadar oksigen dalam darah kita.
+            </p>
+        </p>
+        Partikel-partikel dalam asap rokok ini ukurannya sangat halus, sehingga sangat mudah terhirup ke dalam paru-paru tanpa kita sadari. Bahkan, orang yang tidak merokok pun (perokok pasif) secara otomatis akan ikut menghirup zat-zat berbahaya ini jika berada di ruangan yang sama. Selain itu, sewaktu saya mengamati kondisi di ruangan teman saya, ternyata asap rokok ini punya sifat yang bisa menempel. Asapnya bisa menempel ke barang-barang yang berbahan kain seperti gorden, sofa, baju, sampai karpet. Bau pekatnya akan tetap tertinggal di sana meskipun rokoknya sudah dimatikan.
+    </p>
+</p>
+Asap rokok tidak hanya mengganggu kenyamanan saat kita sedang berkumpul, tetapi juga berpotensi menimbulkan gangguan kesehatan seketika seperti pernapasan yang terasa sesak dan mata yang menjadi perih atau memerah. Untuk jangka panjang, risikonya jauh lebih besar. Anak-anak dan remaja yang sering berada di sekitar paparan asap rokok jauh lebih rentan terkena masalah kesehatan. Hal ini dikarenakan sistem pernapasan dan daya tahan tubuh anak-anak masih dalam tahap perkembangan, sehingga racun dari asap rokok lebih cepat merusak organ tubuh mereka.
+</p>
+            
+        </section>
+
+        <!-- DAMPAK -->
+        <section class="section">
+            <div class="section-label"><span class="section-number">03</span> Dampak</div>
+            <h2>Paparan asap rokok membawa dampak buruk bagi siapa saja yang menghirupnya, antara lain:</h2>
+            <h3>1. Masalah Kesehatan Pernapasan</h3>
+            </p>Menghirup asap rokok secara terus-menerus dapat menyebabkan batuk, sesak napas, hingga iritasi mata. Jika terpapar dalam jangka panjang, risiko penyakit berat seperti jantung dan gangguan paru-paru akan meningkat.
+</p>
+<h3>2. Kualitas Udara Menurun</h3>
+</p>Asap rokok mengandung ribuan zat kimia berbahaya yang membuat udara di dalam rumah tidak lagi bersih. Hal ini membuat lingkungan rumah jadi pengap dan tidak sehat, terutama bagi anak-anak yang sistem pernapasannya masih berkembang.
+            </p>
+<h3>3. Pencemaran pads Barang di Ruangan</h3>
+</p>Partikel asap dan aroma bau pekatnya sangat mudah menempel pada pakaian, sofa, hingga gorden dan sangat sulit dihilangkan. Selain itu, sisa abu rokok juga bisa berterbangan dan mengotori kebersihan lantai atau furnitur rumah.</p>
+        </section>
+
+        <!-- SOLUSI -->
+        <section class="solution-section">
+            <div class="container">
+                <div class="section-label"><span class="section-number">04</span> Solusi</div>
+                <h2>Langkah Konkret untuk Perubahan</h2>
+                <p style="color: var(--gray); margin-bottom: 2rem;">
+                    Untuk menciptakan lingkungan rumah yang lebih sehat dan bebas dari polusi asap rokok, ada beberapa solusi sederhana yang dapat kita terapkan: 
+                </p>
+                
+                <div class="highlight-box" style="background: var(--light); margin-bottom: 2rem;">
+                    <h4>🚭 Kebijakan Zero Smoking</h4>
+                    <p>Tetapkan aturan ketat: tidak merokok di dalam rumah sama sekali. Buat area merokok khusus di luar dengan jarak minimal 3 meter dari pintu/jendela.</p>
+                </div>
+
+                <ul style="color: var(--gray);">
+                    <li><strong>Jangan merokok di Ruangan Tertutup: </strong>Ini adalah langkah paling penting. Jika memang ingin merokok, usahakan untuk pergi keluar rumah atau mencari area terbuka yang tidak ada orang lain di sekitarnya agar asapnya tidak mengumpul di satu ruangan dan merugikan orang lain.</li>
+                    <li><strong>Memperbaiki Ventilasi Udara: </strong>Pastikan setiap ruangan di rumah memiliki ventilasi atau jendela yang cukup. Hal ini bertujuan agar sirkulasi udara lancar dan asap atau polutan lainnya tidak tertahan di dalam ruangan.</li>
+                    <li><strong>Edukasi dan Ajakan: </strong>Kita perlu memberikan ajakan kepada teman atau keluarga agar mereka memahami bahaya asap rokok bagi orang-orang di sekitarnya. Dengan saling mengingatkan secara baik-baik, kita bisa menjaga kesehatan bersama.</li>
+                </ul>
+            </div>
+        </section>
+    </article>
+
+    <div class="article-nav">
+        <a href="tanah.html" class="nav-btn prev">Laporan Tanah</a>
+        <a href="air.html" class="nav-btn next">Laporan Air</a>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">Green<span style="color: var(--secondary);">Reality</span></div>
+            <p class="footer-text">© 2026 Ramadani Septian</p>
+            <p class="footer-text">Dokumentasi lingkungan untuk perubahan yang lebih baik</p>
+        </div>
+    </footer>
+</body>
+</html>

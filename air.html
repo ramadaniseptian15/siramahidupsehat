@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sungai Berubah Keruh: Dampak Pencemaran Air | Pantau Alam Lestari</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --dark: #2C3E50;
+            --light: #F7F9F9;
+            --accent: #FFE66D;
+            --gray: #95A5A6;
+            --text-gray: #555;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.7;
+            font-size: 18px;
+        }
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.2rem 4rem;
+            background: var(--dark);
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .nav-brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--light);
+            text-decoration: none;
+        }
+        
+        .nav-brand span { color: var(--primary); }
+        
+        .nav-back {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: gap 0.3s ease;
+        }
+        
+        .nav-back:hover { gap: 1rem; }
+        
+        .article-header {
+            margin-top: 80px;
+            background: var(--dark);
+            color: var(--light);
+            padding: 5rem 4rem 3rem;
+            border-bottom: 4px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .article-header::before {
+            content: 'AIR';
+            position: absolute;
+            top: 50%;
+            right: 5%;
+            transform: translateY(-50%);
+            font-size: 20vw;
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .category-tag {
+            display: inline-block;
+            background: var(--primary);
+            color: var(--dark);
+            padding: 0.5rem 1.2rem;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+        }
+        
+        .article-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: -0.03em;
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+        
+        .article-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 3px solid rgba(255,255,255,0.2);
+        }
+        
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+        
+        .meta-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            color: var(--gray);
+        }
+        
+        .meta-value {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--light);
+        }
+        
+        /* FEATURED IMAGE - DIPERKECIL */
+        .featured-image {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 4rem;
+            background: var(--light);
+        }
+        
+        .image-wrapper {
+            position: relative;
+            border: 4px solid var(--dark);
+            box-shadow: 20px 20px 0px var(--primary);
+            overflow: hidden;
+            background: var(--dark);
+        }
+        
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            max-height: 500px; /* BATAS TINGGI */
+            object-fit: contain; /* TIDAK MEMOTONG */
+            object-position: center;
+            display: block;
+            margin: 0 auto;
+            transition: transform 0.3s ease;
+        }
+        
+        .image-wrapper:hover img { 
+            transform: scale(1.02);
+        }
+        
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(44,62,80,0.95);
+            color: var(--light);
+            padding: 1.5rem;
+            font-size: 0.9rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .image-wrapper:hover .image-caption { transform: translateY(0); }
+        
+        .article-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        
+        .section {
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--dark);
+            color: var(--light);
+            padding: 0.6rem 1.2rem;
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+        }
+        
+        .section-label::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+        
+        .section-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-right: 0.5rem;
+        }
+        
+        h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            color: var(--dark);
+        }
+        
+        h3 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 2rem 0 1rem;
+            color: var(--dark);
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+            color: var(--text-gray);
+        }
+        
+        p.lead {
+            font-size: 1.25rem;
+            color: var(--dark);
+            font-weight: 500;
+            text-align: left;
+            border-left: 4px solid var(--primary);
+            padding-left: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        ul, ol {
+            margin: 1.5rem 0;
+            padding-left: 2rem;
+        }
+        
+        li {
+            margin-bottom: 0.8rem;
+            color: var(--text-gray);
+        }
+        
+        li::marker {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .highlight-box {
+            background: var(--secondary);
+            border: 4px solid var(--dark);
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 8px 8px 0px var(--dark);
+        }
+        
+        .highlight-box h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .highlight-box p {
+            color: var(--dark);
+            margin: 0;
+            text-align: left;
+            font-weight: 500;
+        }
+        
+        .highlight-box ul {
+            margin: 1rem 0 0;
+            padding-left: 1.5rem;
+        }
+        
+        .highlight-box li {
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        .highlight-box li::marker {
+            color: var(--primary);
+        }
+        
+        .solution-section {
+            background: var(--dark);
+            color: var(--light);
+            padding: 3rem 2rem;
+            margin: 3rem -2rem -4rem;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .solution-section .section-label {
+            background: var(--primary);
+            color: var(--dark);
+        }
+        
+        .solution-section h2 {
+            color: var(--light);
+        }
+        
+        .solution-section p {
+            color: var(--gray);
+        }
+        
+        .solution-section li {
+            color: var(--gray);
+        }
+        
+        .article-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 3rem 4rem;
+            background: var(--light);
+            border-top: 4px solid var(--dark);
+            margin-top: 4rem;
+        }
+        
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--dark);
+            color: var(--light);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            border: 3px solid var(--dark);
+        }
+        
+        .nav-btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translate(-3px, -3px);
+            box-shadow: 6px 6px 0px var(--dark);
+        }
+        
+        .nav-btn.next::after { content: '→'; }
+        .nav-btn.prev::before { content: '←'; }
+        
+        footer {
+            background: var(--dark);
+            color: var(--light);
+            padding: 4rem;
+            text-align: center;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .footer-brand {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .footer-text {
+            color: var(--gray);
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            nav { padding: 1rem 2rem; }
+            .article-header { padding: 4rem 2rem 2rem; }
+            .article-meta { grid-template-columns: 1fr; gap: 1rem; }
+            .featured-image { padding: 2rem; }
+            .image-wrapper { box-shadow: 10px 10px 0px var(--primary); }
+            .image-wrapper img { max-height: 350px; }
+            .article-content { padding: 3rem 1.5rem; }
+            .solution-section {
+                margin: 3rem -1.5rem -3rem;
+                padding: 2rem 1.5rem;
+            }
+            .article-nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="nav-brand"><span>GREEN</span> <span style="color:var(--secondary);">REALITY</span> </a>
+        <a href="index.html" class="nav-back">← Kembali</a>
+    </nav>
+
+    <header class="article-header">
+        <div class="container">
+            <span class="category-tag">Investigasi Air</span>
+            <h1 class="article-title">Air Sungai Keruh: Dampak Pencemaran di Lingkungan Sekitar</h1>
+            
+            <div class="article-meta">
+                <div class="meta-item">
+                    <span class="meta-label">Penulis</span>
+                    <span class="meta-value">Ramadani Septian</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Lokasi</span>
+                    <span class="meta-value">Sungai Citatih</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Tanggal</span>
+                    <span class="meta-value">09 Februari 2026</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">Kategori</span>
+                    <span class="meta-value">Air</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="featured-image">
+        <div class="image-wrapper">
+            <img src="air.jpg" alt="Kondisi sungai yang keruh dan tercemar">
+            <div class="image-caption">Dokumentasi: Air sungai berwarna coklat keruh menandakan tingginya muatan sedimen dan kontaminan. Foto: Ramadani Septian (07/02/2026)</div>
+        </div>
+    </section>
+
+    <article class="article-content">
+        <!-- PENDAHULUAN -->
+        <section class="section">
+            <div class="section-label"><span class="section-number">01</span> Pendahuluan</div>
+            <p class="lead">
+                "Air adalah sumber kehidupan yang sangat penting bagi semua makhluk hidup di bumi. Namun sayangnya, penurunan kualitas air akibat aktivitas manusia yang kurang bertanggung jawab kini telah menjadi krisis lingkungan yang serius. Bahkan di Indonesia sendiri, faktanya menunjukkan bahwa lebih dari 70% sungai utama saat ini sudah berstatus tercemar berat. Hal ini menjadi peringatan bagi kita semua bahwa sumber air bersih kita sedang dalam kondisi yang terancam."
+            </p>
+            <p>
+                Baru-baru ini, saya sempat mengambil beberapa gambar kondisi sungai yang mengalir di sekitar pemukiman warga. Saat melihatnya secara langsung, kondisi air sungai tersebut terlihat sangat keruh, berwarna cokelat gelap, dan mengeluarkan bau yang kurang sedap. Fenomena ini sejujurnya membuat saya merasa heran dan cukup sedih. Pasalnya, sekitar empat tahun yang lalu, saya masih sering bermain dan berenang di sungai ini bersama teman-teman. Dulu, airnya tidak sekeruh sekarang dan baunya pun tidak menyengat seperti ini.
+            </p>
+</p>
+Kondisi sungai saat ini sangat menarik dan penting untuk dicermati lebih dalam. Penurunan kualitas air yang terjadi begitu cepat dalam beberapa tahun terakhir menunjukkan bahwa ada masalah serius pada lingkungan kita. Air adalah sumber kehidupan, dan jika kualitasnya menurun, dampaknya akan langsung dirasakan oleh manusia, hewan, serta tumbuh-tumbuhan yang hidup di sepanjang aliran sungai tersebut. Kita tidak bisa menutup mata bahwa sungai yang dulunya jernih kini telah berubah menjadi aliran limbah yang kotor.
+</p>
+        </section>
+
+        <!-- PEMBAHASAN -->
+        <section class="section">
+            <div class="section-label"><span class="section-number">02</span> Pembahasan</div>
+            <h2></h2>
+            <p>
+                Setelah mengamati secara langsung, saya melihat ada beberapa penyebab utama yang membuat air sungai ini berubah menjadi keruh dan kotor. Salah satu faktor terbesarnya kemungkinan berasal dari tumpukan sampah rumah tangga yang dibuang sembarangan dan tanah yang terbawa aliran air saat hujan deras (sedimentasi). Selain itu, aktivitas manusia di sekitar pinggiran sungai juga memperburuk keadaan. Masih banyak warga yang melakukan kegiatan mencuci atau membuang limbah cair rumah tangga langsung ke sungai tanpa diolah terlebih dahulu.
+            </p>
+            
+            </p>Ketika hujan turun, air yang mengalir dari daratan membawa partikel tanah dalam jumlah besar masuk ke sungai, yang membuat warna air berubah seketika menjadi cokelat pekat. Selain masalah tanah, detergen dari sisa cucian dan sampah plastik yang mengendap di dasar sungai juga mengubah komposisi kimia air tersebut. Kualitas air seperti ini tentu sudah tidak layak lagi digunakan oleh masyarakat untuk berbagai keperluan harian.
+</p>
+</p>
+Secara teknis, air yang keruh karena pencemaran dapat menghambat pertumbuhan ikan dan biota air lainnya. Cahaya matahari sulit masuk ke dalam air yang pekat, sehingga tumbuhan di dalam air tidak bisa berfotosintesis dengan baik. Selain itu, air yang sudah kotor dan tercemar bakteri dapat menjadi sumber penyakit berbahaya bagi warga sekitar, terutama bagi mereka yang masih memanfaatkan air sungai untuk mandi atau sekadar mencuci kaki di pinggiran sungai.
+</p>
+        </section>
+
+        <!-- DAMPAK -->
+        <section class="section">
+            <div class="section-label"><span class="section-number">03</span> Dampak</div>
+            <h2>Pencemaran air sungai yang terus dibiarkan tanpa adanya tindakan perbaikan akan membawa dampak negatif yang luas, di antaranya:</h2>
+            
+            <h3>1. Masalah Kesehatan</h3>
+            <p>
+                Penggunaan air sungai yang sudah tercemar dapat menimbulkan berbagai penyakit kulit seperti gatal-gatal dan kemerahan. Jika air tersebut secara tidak sengaja tertelan, risiko sakit perut atau gangguan pencernaan lainnya akan sangat tinggi.
+            </p>
+
+            <h3>2. Penurunan Kualitas Lingkungan</h3>
+            <p>
+              Air yang berwarna cokelat dan berbau busuk merusak estetika lingkungan pemukiman. Sungai yang seharusnya menjadi pemandangan indah malah menjadi sumber polusi udara karena baunya.
+            </p>
+
+            <h3>3. Kerusakan Ekosistem</h3>
+            <p>
+               Ikan dan tumbuhan air akan sulit bertahan hidup dalam kondisi air yang minim oksigen dan penuh polutan. Jika ekosistem ini hancur, keseimbangan alam di sekitar kita pun akan terganggu.
+    </p>
+        </section>
+
+        <!-- SOLUSI -->
+        <section class="solution-section">
+            <div class="container">
+                <div class="section-label"><span class="section-number">04</span> Solusi</div>
+                <h2>Langkah Konkret untuk Perubahan</h2>
+                <p style="color: var(--gray); margin-bottom: 2rem;">
+                    Untuk memperbaiki kualitas air sungai kita, diperlukan langkah-langkah nyata dan sederhana yang bisa dilakukan oleh kita semua:
+                </p>
+                
+                <div class="highlight-box" style="background: var(--light); margin-bottom: 2rem;">
+                    <h4>🌳 Reboisasi Hulu Sungai</h4>
+                    <p>Tanam pohon di daerah tangkapan air (DTA) untuk mengurangi erosi dan sedimentasi. Pilih bambu, mahoni, atau jabon yang efektif menjaga kestabilan tanah.</p>
+                </div>
+
+                <ul style="color: var(--gray);">
+                    <li><strong>Jangan Membuang Sampah ke Sungai: </strong>Ini adalah langkah paling dasar. Sungai bukanlah tempat pembuangan sampah akhir. Simpanlah sampah rumah tangga di tempat yang seharusnya agar tidak mencemari air.</li>
+                    <li><strong>Memberikan Edukasi kepada Masyarakat: </strong>Banyak warga yang mungkin belum sadar akan dampak jangka panjang dari membuang limbah ke sungai. Kita bisa memberikan pemahaman bahwa menjaga sungai berarti menjaga kesehatan kita sendiri.</li>
+                    <li><strong>Menanam Pohon di Pinggir Sungai: </strong>Menanam pohon atau tanaman hijau di sepanjang bantaran sungai bisa membantu menyaring air hujan dan mencegah tanah longsor yang membuat air menjadi keruh (sedimentasi).</li>
+                </ul>
+            </div>
+        </section>
+    </article>
+
+    <div class="article-nav">
+        <a href="udara.html" class="nav-btn prev">Laporan Udara</a>
+        <a href="index.html" class="nav-btn next">Beranda</a>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">Green<span style="color: var(--secondary);">Reality</span></div>
+            <p class="footer-text">© 2026 Ramadani Septian</p>
+            <p class="footer-text">Dokumentasi lingkungan untuk perubahan yang lebih baik</p>
+        </div>
+    </footer>
+</body>
+</html>
